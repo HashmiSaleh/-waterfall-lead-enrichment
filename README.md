@@ -20,3 +20,21 @@ export ENRICHMENT_API_KEY="your_key"
 export LLM_API_KEY="your_key"
 python enrich.py --input sample_leads.csv
 ```
+
+
+```mermaid
+flowchart LR
+    A[📄 Raw Leads CSV] --> B{Provider A\nLow-Cost Lookup}
+    B -- Mobile & Email Found --> D[🧠 LLM ICP Scorer]
+    B -- Missing Data --> C[🔍 Provider B\nDeep Fallback]
+    C --> D
+    D -- Score >= 7 --> E[(🚀 HubSpot CRM\nQualified Pipeline)]
+    D -- Score < 7 --> F[📁 Enriched CSV\nNurture Archive]
+
+    style A fill:#1e293b,stroke:#64748b,color:#f8fafc
+    style B fill:#0f172a,stroke:#38bdf8,color:#f8fafc
+    style C fill:#0f172a,stroke:#818cf8,color:#f8fafc
+    style D fill:#311042,stroke:#c084fc,color:#f8fafc
+    style E fill:#064e3b,stroke:#34d399,color:#f8fafc
+    style F fill:#1e293b,stroke:#475569,color:#94a3b8
+```
